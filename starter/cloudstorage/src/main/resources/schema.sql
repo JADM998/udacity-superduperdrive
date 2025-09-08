@@ -24,3 +24,13 @@ CREATE TABLE IF NOT EXISTS FILES (
     filedata BYTEA,
     foreign key (userid) references USERS(userid)
 );
+
+CREATE TABLE IF NOT EXISTS CREDENTIALS (
+    credentialid serial PRIMARY KEY,
+    userid INT,
+    url VARCHAR,
+    username VARCHAR,
+    password VARCHAR,
+    key VARCHAR,
+    foreign key (userid) references USERS(userid)
+);

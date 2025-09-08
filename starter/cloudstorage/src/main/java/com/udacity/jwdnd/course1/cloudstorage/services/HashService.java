@@ -2,10 +2,11 @@ package com.udacity.jwdnd.course1.cloudstorage.services;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
+
+import java.nio.charset.StandardCharsets;
 import java.security.NoSuchAlgorithmException;
 import java.security.spec.InvalidKeySpecException;
 import java.security.spec.KeySpec;
@@ -21,7 +22,7 @@ public class HashService {
 
         int iterCount = 12288;
         int derivedKeyLength = 256;
-        KeySpec spec = new PBEKeySpec(data.toCharArray(), salt.getBytes(), iterCount, derivedKeyLength * 8);
+        KeySpec spec = new PBEKeySpec(data.toCharArray(), salt.getBytes(StandardCharsets.UTF_8), iterCount, derivedKeyLength);
         try {
             SecretKeyFactory factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
             hashedValue = factory.generateSecret(spec).getEncoded();
@@ -31,5 +32,4 @@ public class HashService {
 
         return Base64.getEncoder().encodeToString(hashedValue);
     }
-
 }

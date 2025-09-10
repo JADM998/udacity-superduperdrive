@@ -27,3 +27,5 @@ Main test clases are in the package `com.udacity.jwdnd.course1.cloudstorage`, al
 There is a small property that Im using and is neccesary for the app to work, in `application.properties`, it is named `application.encryption-key` and is the master key for encryption. It just have to be 16, 24 or 32 bytes long and the default one is enough for the app to work.
 
 For handling large files I just increased the size limit, since the link provided to consult was broken I tried to search for a suitable solution and increased the file size limit to 100 MB. This is also in `application.properties`
+
+I also have to mention that I've included a new table `Credentials` and documented it in `/resources/schema.sql` since none was provided for that table.

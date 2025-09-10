@@ -63,11 +63,10 @@ public class HomeCredentialController {
         User user = userService.getCurrentUser();
         int credentialId = credentialService.createCredential(credential, user.getUserId());
         if(credentialId <= 0){
-            return homeService.withError("Couldn't create Credential due to a database error", model);
+            return homeService.withErrorOperation("Couldn't create Credential due to a database error", model, ActiveTab.CREDENTIALS);
         }
 
-        homeService.populateHomePage(model, ActiveTab.CREDENTIALS);
-        return "home";
+        return homeService.wtihSuccessOperation(model, ActiveTab.CREDENTIALS);
     }
 
     @PostMapping("/{credentialId}")
@@ -78,16 +77,15 @@ public class HomeCredentialController {
 
         User user = userService.getCurrentUser();
         if(!credentialService.editCredential(credential, credential.getCredentialId(), user.getUserId())){
-            return homeService.withError("Couldn't edit the credential with id: " + credential.getCredentialId(), model);
+            return homeService.withErrorOperation("Couldn't edit the credential with id: " + credential.getCredentialId(), model, ActiveTab.CREDENTIALS);
         }
 
-        homeService.populateHomePage(model, ActiveTab.CREDENTIALS);
-        return "home";
+        return homeService.wtihSuccessOperation(model, ActiveTab.CREDENTIALS);
     }
     
 
     @GetMapping("/delete/{credentialId}")
-    public String getMethodName(@PathVariable String credentialId, Model model) {
+    public String deleteCredential(@PathVariable String credentialId, Model model) {
         
         System.out.println("Endpoint /home/notes/delete/{credentialId} reached");
 
@@ -97,8 +95,7 @@ public class HomeCredentialController {
             return homeService.withError("Couldn't delete the credential with id: " + credentialId, model);
         }
 
-        homeService.populateHomePage(model, ActiveTab.CREDENTIALS);
-        return "home";
+        return homeService.wtihSuccessOperation(model, ActiveTab.CREDENTIALS);
     }
     
 }

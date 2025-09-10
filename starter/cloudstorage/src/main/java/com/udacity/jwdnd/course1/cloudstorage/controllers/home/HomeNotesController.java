@@ -47,18 +47,17 @@ public class HomeNotesController {
 
         User user = userService.getCurrentUser();
         if(!noteService.editNote(note, noteIdNumeric, user.getUserId())){
-            return homeService.withError("Note could not be edited", model);
+            return homeService.withErrorOperation("Note could not be edited", model, ActiveTab.NOTES);
         }
 
-        homeService.populateHomePage(model, ActiveTab.NOTES);
-        return "home";
+        return homeService.wtihSuccessOperation(model, ActiveTab.NOTES);
     }
     
     @PostMapping
     public String createNote(@ModelAttribute CreateNoteDTO inputNote, Model model) {
         System.out.println("POST /home/notes reached");
         if(inputNote.getNoteDescription().isEmpty() || inputNote.getNoteTitle().isEmpty()){
-            return homeService.withError("Cannot create notes with empty title or description", model);
+            return homeService.withErrorOperation("Cannot create notes with empty title or description", model, ActiveTab.NOTES);
         }
         
         Note note = noteConverter.fromCreateNoteDTO(inputNote);
@@ -66,11 +65,10 @@ public class HomeNotesController {
 
         int noteId = noteService.createNote(note, user.getUserId());
         if(noteId <= 0){
-            return homeService.withError("Note could not be created", model);
+            return homeService.withErrorOperation("Note could not be created", model, ActiveTab.NOTES);
         }
 
-        homeService.populateHomePage(model, ActiveTab.NOTES);
-        return "home";
+        return homeService.wtihSuccessOperation(model, ActiveTab.NOTES);
     }
     
     @GetMapping("/delete/{noteId}")
@@ -80,11 +78,10 @@ public class HomeNotesController {
         int noteIdNumeric = Integer.parseInt(noteId);
         User user = userService.getCurrentUser();
         if(!noteService.deleteNote(noteIdNumeric, user.getUserId())){
-            return homeService.withError("Couldn't delete note", model);
+            return homeService.withErrorOperation("Couldn't delete note", model, ActiveTab.NOTES);
         }
 
-        homeService.populateHomePage(model, ActiveTab.NOTES);
-        return "home";
+        return homeService.wtihSuccessOperation(model, ActiveTab.NOTES);
     }
     
 }

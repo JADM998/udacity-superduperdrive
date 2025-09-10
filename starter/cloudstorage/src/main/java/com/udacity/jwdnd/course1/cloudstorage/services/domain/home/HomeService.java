@@ -46,6 +46,21 @@ public class HomeService {
         return "result";
     }
 
+    public String withErrorOperation(String errorMessage, Model mode, ActiveTab activeTab){
+        System.err.println(errorMessage);
+        mode.addAttribute("customError", errorMessage);
+
+        populateHomePage(mode, activeTab);
+        return "home";
+    }
+
+    public String wtihSuccessOperation(Model model, ActiveTab activeTab){
+        model.addAttribute("successMessage", true);
+        populateHomePage(model, activeTab);
+
+        return "home";
+    }
+
     public void populateHomePage(Model model, ActiveTab activeTab){
         User user = userService.getCurrentUser();
 

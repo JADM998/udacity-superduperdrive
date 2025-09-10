@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" media="all" th:href="@{/css/bootstrap.min.css}">
+    <title>Error</title>
+</head>
+<body class="p-3 mb-2 bg-light text-black">
+    
+    <div class="container d-flex justify-content-center align-items-center" style="height: 94vh;">
+        <div id="contentDiv" class="d-flex flex-column align-items-center">
+
+            <h1>Oh, no!</h1>
+            <h3 style="max-width: 50vw; text-align: center;">
+                Something went wrong...
+            </h3>
+            <a th:href=@{/home} class="btn btn-primary" style="width: min-content; padding: 1.5vh; font-weight: bold; color: white;">
+                Go to homepage
+            </a>
+            
+        </div>
+    </div>
+    
+</body>
+</html>

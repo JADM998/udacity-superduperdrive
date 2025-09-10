@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import com.udacity.jwdnd.course1.cloudstorage.models.User;
 import com.udacity.jwdnd.course1.cloudstorage.services.UserService;
 
+import jakarta.servlet.http.HttpSession;
+
 @Controller
 @RequestMapping("/signup")
 public class SignupController {
@@ -28,7 +30,7 @@ public class SignupController {
     }
 
     @PostMapping
-    public String processSignup(@ModelAttribute User user, Model model){
+    public String processSignup(@ModelAttribute User user, Model model, HttpSession session){
         System.out.println("Trying to signup user " + user.getUsername());
 
         if(!userService.isUsernameAvailable(user.getUsername())){
@@ -48,7 +50,8 @@ public class SignupController {
         
         System.out.println("Finished signup process");
         model.addAttribute("signupSuccess", true);
-        return "signup";
+        session.setAttribute("signupSuccess", true);
+        return "redirect:/login";
     }
 
     private String withError(String errorMessage, Model model){

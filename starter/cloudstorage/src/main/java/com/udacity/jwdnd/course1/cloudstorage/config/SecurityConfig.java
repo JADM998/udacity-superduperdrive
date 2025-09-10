@@ -31,7 +31,7 @@ public class SecurityConfig {
                 httpForm.defaultSuccessUrl("/home", true);
             })
             .authorizeHttpRequests(registry -> {
-                registry.requestMatchers("/signup", "/css/**", "/js/**", "/favicon.ico").permitAll();
+                registry.requestMatchers("/login?logout","/signup", "/css/**", "/js/**", "/favicon.ico").permitAll();
                 
                 registry.anyRequest().authenticated();
             })

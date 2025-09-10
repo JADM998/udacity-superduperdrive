@@ -11,7 +11,7 @@
     <!-- credentialId, url, username, password -->
      <!-- th:attr="onclick=|showNoteModal('${note.noteId}', '${note.noteTitle}', '${note.noteDescription}')|" -->
      <!-- th:attr="onload=${unencryptedCred != null ? '|showCredentialModal(12, encryptedCred.url, '', '')|' : null}" -->
-    <body class="p-3 mb-2 bg-light text-black"
+    <body class="p-3 mb-2 bg-light text-black" id="home-body"
         th:attr="onload=${unencryptedCred != null} ? |showCredentialModal(${unencryptedCred.credentialId}, '${unencryptedCred.url}', '${unencryptedCred.username}', '${unencryptedCred.password}')| : null"
     >
         <div class="container">
@@ -28,6 +28,25 @@
                         <a class="nav-item nav-link" id="nav-credentials-tab" data-toggle="tab" href="#nav-credentials" role="tab" aria-controls="nav-credentials" aria-selected="false" th:classappend="${activeTab == 'credentials' ? 'show active' : ''}">Credentials</a>
                     </div>
                 </nav>
+                <div class="alert alert-success fill-parent alert-dismissible fade show" id="successBanner" th:if="${successMessage}">
+
+                    <h1 class="display-6" id="success">Success</h1>
+                    <span>
+                        Your changes were successfully saved.
+                    </span>
+                    <!-- Searched from: -->
+                    <!-- https://getbootstrap.com/docs/4.0/components/alerts/ -->
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="alert alert-danger fill-parent alert-dismissible fade show" id="customError" th:if="${customError}">
+                    <h1 class="display-5">Error</h1>
+                    <span th:text="${customError}">Example Error Message</span>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
                 <div class="tab-content" id="nav-tabContent">
                     <!-- I have added the following code based from this StackOverflow question:
                     https://stackoverflow.com/questions/25133807/thymeleaf-how-to-use-conditionals-to-dynamically-add-remove-a-css-class -->
@@ -68,12 +87,12 @@
                         </div>
                     </div>
                     <div class="tab-pane fade" id="nav-notes" role="tabpanel" aria-labelledby="nav-notes-tab" th:classappend="${activeTab == 'notes' ? 'show active' : ''}">
-                        <button style="margin: 0.25em;" type="button" class="btn btn-info float-right" onclick="showNoteModal()">
+                        <button id="note-create-button" style="margin: 0.25em;" type="button" class="btn btn-info float-right" onclick="showNoteModal()">
                             + Add a New Note
                         </button>
 
                         <div class="table-responsive">
-                            <table class="table table-striped" id="userTable">
+                            <table class="table table-striped" id="noteTable">
                                 <thead>
                                     <tr>
                                         <th style="width: 20%" scope="col"></th>
@@ -128,7 +147,7 @@
                         </div>
                     </div>
                     <div class="tab-pane fade" id="nav-credentials" role="tabpanel" aria-labelledby="nav-credentials-tab" th:classappend="${activeTab == 'credentials' ? 'show active' : ''}">
-                        <button style="margin: 0.25em;" type="button" class="btn btn-info float-right" onclick="showCredentialModal()">
+                        <button id="credential-create-button" style="margin: 0.25em;" type="button" class="btn btn-info float-right" onclick="showCredentialModal()">
                             + Add a New Credential
                         </button>
 
@@ -189,7 +208,7 @@
                                     </div>
                                     <div class="modal-footer">
                                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                                        <button type="button" class="btn btn-primary" onclick="$('#credentialSubmit').click();">Save changes</button>
+                                        <button id="credentialSubmitVisible" type="button" class="btn btn-primary" onclick="$('#credentialSubmit').click();">Save changes</button>
                                     </div>
                                 </div>
                             </div>

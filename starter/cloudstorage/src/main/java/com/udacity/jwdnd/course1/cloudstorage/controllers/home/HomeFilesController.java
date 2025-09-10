@@ -48,7 +48,7 @@ public class HomeFilesController {
     //The idea of returning a ResponseEntity<InputStreamResource> was obtained from
     //https://www.baeldung.com/spring-controller-return-image-file (Section 6)
     @GetMapping("/{fileId}")
-    public ResponseEntity<InputStreamResource> getMethodName(@PathVariable String fileId) {
+    public ResponseEntity<InputStreamResource> viewFile(@PathVariable String fileId) {
         System.out.println("Endpioint /file/{fileId} reached");
         int fileIdNumeric = Integer.valueOf(fileId);
         System.out.println("Received fileId: "+fileIdNumeric);
@@ -73,32 +73,32 @@ public class HomeFilesController {
     @PostMapping
     public String uploadFile(@RequestParam(required = false) MultipartFile fileUpload, Model model) {
         if (Objects.isNull(fileUpload) || fileUpload.getSize() == 0) {
-            return homeService.withError("File did not contain data", model);
+            return homeService.withErrorOperation("File did not contain data", model, ActiveTab.FILES);
         }
         if (fileUpload.getOriginalFilename().equals("")) {
-            return homeService.withError("Filename cannot be empty", model);
+            return homeService.withErrorOperation("Filename cannot be empty", model, ActiveTab.FILES);
         }
 
         File file;
         try {
             file = fileConverter.fromMultipartFile(fileUpload);
         } catch (IOException exception) {
-            return homeService.withError("File was not parseable", model);
+            return homeService.withErrorOperation("File was not parseable", model, ActiveTab.FILES);
         } catch (Throwable exception) {
-            return homeService.withError("internal server error with file processing", model);
+            return homeService.withErrorOperation("internal server error with file processing", model, ActiveTab.FILES);
         }
 
         User user = userService.getCurrentUser();
         if (!fileService.filenameIsAvailable(fileUpload.getOriginalFilename(), user.getUserId())) {
-            return homeService.withError("Filename is already taken for your account", model);
+            return homeService.withErrorOperation("Filename is already taken for your account", model, ActiveTab.FILES);
         }
 
         int fileId = fileService.createFile(file, user.getUserId());
         if (fileId <= 0) {
-            return homeService.withError("File was not created due to a Database error", model);
+            return homeService.withErrorOperation("File was not created due to a Database error", model, ActiveTab.FILES);
         }
 
-        return homeService.withSuccess(model);
+        return homeService.wtihSuccessOperation(model, ActiveTab.FILES);
     }
 
     @GetMapping("/delete/{fileId}")
@@ -107,11 +107,9 @@ public class HomeFilesController {
 
         User user = userService.getCurrentUser();
         if(!fileService.deleteFile(fileIdNumeric, user.getUserId())){
-            return homeService.withError("The file could not be deleted, maybe you don't have permissions or it doesn't exists", model);
+            return homeService.withErrorOperation("The file could not be deleted, maybe you don't have permissions or it doesn't exists", model, ActiveTab.FILES);
         }
 
-        homeService.populateHomePage(model, ActiveTab.FILES);
-
-        return "home";
+        return homeService.wtihSuccessOperation(model, ActiveTab.FILES);
     }
 }

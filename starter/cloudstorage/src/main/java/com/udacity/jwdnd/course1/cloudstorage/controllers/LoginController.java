@@ -1,7 +1,12 @@
 package com.udacity.jwdnd.course1.cloudstorage.controllers;
 
+import java.util.Objects;
+
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
+
+import jakarta.servlet.http.HttpSession;
 
 import org.springframework.web.bind.annotation.GetMapping;
 
@@ -11,8 +16,16 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class LoginController {
 
     @GetMapping
-    public String getLoginPage() {
+    public String getLoginPage(HttpSession session, Model model) {
         System.out.println("Processed GET /login");
+        Boolean signupSuccess = (Boolean)session.getAttribute("signupSuccess");
+        
+        if(Objects.nonNull(signupSuccess)){
+            System.out.println("User signed up");
+            model.addAttribute("signupSuccess", signupSuccess);
+            session.removeAttribute("signupSuccess");
+        }
+
         return "login";
     }
     

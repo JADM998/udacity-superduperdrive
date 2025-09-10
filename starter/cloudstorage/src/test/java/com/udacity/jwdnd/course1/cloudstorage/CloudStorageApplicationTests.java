@@ -3,7 +3,6 @@ package com.udacity.jwdnd.course1.cloudstorage;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.junit.jupiter.api.*;
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -11,6 +10,8 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
+
+import com.udacity.jwdnd.course1.cloudstorage.utils.NameGenerator;
 
 import java.io.File;
 import java.time.Duration;
@@ -87,7 +88,13 @@ class CloudStorageApplicationTests {
 		// You may have to modify the element "success-msg" and the sign-up 
 		// success message below depening on the rest of your code.
 		*/
-		Assertions.assertTrue(driver.findElement(By.id("success-msg")).getText().contains("You successfully signed up!"));
+		//Modified this so I can ensure that Im waiting for the server to respond
+		WebDriverWait waitDriver = new WebDriverWait(driver, Duration.ofSeconds(2));
+		WebElement successMessage = waitDriver.until(webDriver -> 
+			webDriver.findElement(By.id("success-msg"))
+		);
+		Assertions.assertNotNull(successMessage);
+		Assertions.assertTrue(successMessage.getText().contains("You successfully signed up!"));
 	}
 
 	
@@ -133,8 +140,10 @@ class CloudStorageApplicationTests {
 	 */
 	@Test
 	public void testRedirection() {
+
+		String username = NameGenerator.generateName("RT-");
 		// Create a test account
-		doMockSignUp("Redirection","Test","RT","123");
+		doMockSignUp("Redirection","Test",username,"123");
 		
 		// Check if we have been redirected to the log in page.
 		Assertions.assertEquals("http://localhost:" + this.port + "/login", driver.getCurrentUrl());
@@ -155,8 +164,9 @@ class CloudStorageApplicationTests {
 	@Test
 	public void testBadUrl() {
 		// Create a test account
-		doMockSignUp("URL","Test","UT","123");
-		doLogIn("UT", "123");
+		String username = NameGenerator.generateName("UT-");
+		doMockSignUp("URL","Test",username,"123");
+		doLogIn(username, "123");
 		
 		// Try to access a random made-up URL.
 		driver.get("http://localhost:" + this.port + "/some-random-page");
@@ -179,8 +189,9 @@ class CloudStorageApplicationTests {
 	@Test
 	public void testLargeUpload() {
 		// Create a test account
-		doMockSignUp("Large File","Test","LFT","123");
-		doLogIn("LFT", "123");
+		String unsername = NameGenerator.generateName("LFT-");
+		doMockSignUp("Large File","Test",unsername,"123");
+		doLogIn(unsername, "123");
 
 		// Try to upload an arbitrary large file
 		WebDriverWait webDriverWait = new WebDriverWait(driver, Duration.ofSeconds(2));
@@ -188,6 +199,8 @@ class CloudStorageApplicationTests {
 
 		webDriverWait.until(ExpectedConditions.visibilityOfElementLocated(By.id("fileUpload")));
 		WebElement fileSelectButton = driver.findElement(By.id("fileUpload"));
+		File file = new File(fileName);
+		System.out.println(file.getAbsolutePath());
 		fileSelectButton.sendKeys(new File(fileName).getAbsolutePath());
 
 		WebElement uploadButton = driver.findElement(By.id("uploadButton"));
@@ -198,7 +211,7 @@ class CloudStorageApplicationTests {
 			System.out.println("Large File upload failed");
 		}
 		Assertions.assertFalse(driver.getPageSource().contains("HTTP Status 403 – Forbidden"));
-
+		Assertions.assertFalse(driver.getPageSource().contains("HTTP Status 413"));
 	}
 
 

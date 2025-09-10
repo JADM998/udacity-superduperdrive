@@ -59,7 +59,6 @@ public class HomePage {
     @FindBy(css = "div#logoutDiv form button")
     private WebElement logoutButton;
 
-    private List<HomeRowElements> fileRows;
     private List<HomeRowElements> noteRows;
     private List<HomeRowElements> credentialRows;
 

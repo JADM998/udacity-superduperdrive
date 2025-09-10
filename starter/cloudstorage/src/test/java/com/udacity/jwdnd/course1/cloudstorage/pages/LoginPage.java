@@ -1,6 +1,5 @@
 package com.udacity.jwdnd.course1.cloudstorage.pages;
 
-import java.util.Objects;
 import java.util.Optional;
 
 import org.openqa.selenium.WebDriver;

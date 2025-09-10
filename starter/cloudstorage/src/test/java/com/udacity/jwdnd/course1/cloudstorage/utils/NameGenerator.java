@@ -1,6 +1,5 @@
 package com.udacity.jwdnd.course1.cloudstorage.utils;
 
-import java.security.SecureRandom;
 import java.util.Random;
 
 public class NameGenerator {
